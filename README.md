@@ -1,5 +1,8 @@
 # Website Traffic Monitor
 
+
+![extension](https://github.com/Lip-ok/traffic-monitor/blob/main/traffic-monitor.png)
+
 Расширение Manifest V3 для Chrome и Edge. Показывает учтённый HTTP/HTTPS-трафик выбранной вкладки, запросы, график за последние 20 минут, самые тяжёлые запросы и разбивку по типам ресурсов. Данные и настройки хранятся локально; сервер и аккаунт не нужны.
 
 ## Установка
