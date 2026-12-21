@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ru" data-theme="system">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Website Traffic Monitor</title>
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="popup.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <img class="brand-mark" src="icons/icon48.png" width="36" height="36" alt="">
+    <div class="brand"><h1>Traffic Monitor</h1><p>Мониторинг HTTP-трафика</p></div>
+    <button id="settings-toggle" class="icon-button" type="button" aria-label="Настройки" aria-expanded="false" aria-controls="settings">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+        <path d="M5 6h14m-14 6h14M5 18h14"/><circle cx="9" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="10" cy="18" r="2"/>
+      </svg>
+    </button>
+  </header>
+
+  <section id="settings" class="card settings" aria-label="Настройки" hidden>
+    <label class="setting-row">Тема
+      <select id="theme">
+        <option value="system">Системная</option><option value="light">Светлая</option><option value="dark">Тёмная</option>
+      </select>
+    </label>
+    <form id="limit-form" class="setting-row">
+      <label for="limit">Лимит на посещение <small>0 — без лимита</small></label>
+      <div class="limit-controls"><input id="limit" type="number" min="0" max="1000000" step="any" placeholder="0" aria-label="Лимит в MB"><span>MB</span><button type="submit">Сохранить</button></div>
+    </form>
+  </section>
+
+  <nav class="tabs" aria-label="Разделы">
+    <button type="button" id="monitor-tab" aria-pressed="true" aria-controls="monitor">Вкладка</button>
+    <button type="button" id="history-tab" aria-pressed="false" aria-controls="history">История</button>
+  </nav>
+  <p id="error" class="notice error" role="alert" hidden></p>
+
+  <main>
+    <section id="monitor" aria-label="Статистика вкладки">
+      <section class="hero" aria-label="Сводка посещения">
+        <div class="hero-top"><h2 id="site" title="">Загрузка…</h2><span id="status" class="status"><i></i><span id="status-text">Ожидание</span></span></div>
+        <p class="eyebrow">Учтено за посещение</p>
+        <div id="total" class="total">—</div>
+        <p id="quality" class="quality">Ожидаем статистику от браузера.</p>
+        <p id="limit-progress" class="limit-progress" hidden></p>
+      </section>
+
+      <div class="metrics">
+        <div class="card metric"><span><i class="down">↓</i> Download</span><strong id="download">—</strong></div>
+        <div class="card metric"><span><i class="up">↑</i> Upload</span><strong id="upload">—</strong></div>
+        <div class="card metric"><span><i class="requests">#</i> Запросы</span><strong id="requests">—</strong></div>
+      </div>
+
+      <div class="actions">
+        <button id="monitor-toggle" class="primary" type="button" disabled>Остановить</button>
+        <button id="site-toggle" type="button" disabled>Пауза для сайта</button>
+        <button id="reset" type="button" title="Сбросить счётчики текущего посещения" disabled>Сбросить</button>
+      </div>
+
+      <section class="card chart-card" aria-labelledby="chart-title">
+        <div class="section-title"><h2 id="chart-title">Активность</h2><span>Интервалы по 20 с</span></div>
+        <svg id="chart" viewBox="0 0 350 100" role="img"></svg>
+        <div class="chart-footer"><span>−20 мин</span><span class="legend"><i></i> Download <i></i> Upload</span><span id="chart-end">сейчас</span></div>
+      </section>
+
+      <section class="card detail-card" aria-labelledby="resources-title">
+        <div class="section-title"><h2 id="resources-title">Самые тяжёлые запросы</h2><span>По объёму</span></div>
+        <ul id="resources" class="resource-list"></ul>
+        <p id="no-resources" class="empty">Запросы с известным размером появятся здесь.</p>
+      </section>
+      <details class="card detail-card categories-card">
+        <summary>Трафик по типам</summary>
+        <ul id="categories" class="resource-list"></ul>
+        <p id="no-categories" class="empty">Пока нет завершённых запросов.</p>
+      </details>
+    </section>
+
+    <section id="history" aria-label="История посещений" hidden>
+      <div class="card detail-card">
+        <div class="section-title"><h2>Сессия браузера</h2><strong id="session-total">—</strong></div>
+        <p id="session-details" class="history-note">Итог по всем вкладкам с запуска браузера.</p>
+      </div>
+      <div class="card detail-card">
+        <div class="section-title"><h2>Предыдущие посещения</h2><span id="history-count"></span></div>
+        <p class="history-note">Отдельно для каждой вкладки и загрузки страницы.</p>
+        <div id="visits"></div>
+        <p id="no-history" class="empty">Завершённые посещения появятся здесь после перехода или закрытия вкладки.</p>
+      </div>
+    </section>
+  </main>
+  <footer class="footer"><details>
+    <summary>Что измеряется?</summary>
+    <p>Показаны только доступные размеры тел HTTP/HTTPS. Знак ≈ означает оценку или неполный итог, «—» — отсутствие данных. Заголовки, сетевые протоколы и сообщения WebSocket не учитываются. Прерывания, кеш и ограничения браузера могут скрывать часть данных.</p>
+  </details></footer>
+</body>
+</html>
